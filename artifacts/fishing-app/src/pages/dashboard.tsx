@@ -113,7 +113,7 @@ function BaitCard({ rec }: { rec: BaitRec }) {
                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Live Bait</span>
               </div>
               <ul className="space-y-1">
-                {rec.liveBaits.map(b => (
+                {(Array.isArray(rec.liveBaits) ? rec.liveBaits : []).map(b => (
                   <li key={b} className="flex items-start gap-1.5 text-sm text-foreground">
                     <span className="text-emerald-500 mt-0.5 shrink-0">•</span>
                     {b}
@@ -127,7 +127,7 @@ function BaitCard({ rec }: { rec: BaitRec }) {
                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Artificials</span>
               </div>
               <ul className="space-y-1">
-                {rec.artificials.map(a => (
+                {(Array.isArray(rec.artificials) ? rec.artificials : []).map(a => (
                   <li key={a} className="flex items-start gap-1.5 text-sm text-foreground">
                     <span className="text-violet-400 mt-0.5 shrink-0">•</span>
                     {a}
