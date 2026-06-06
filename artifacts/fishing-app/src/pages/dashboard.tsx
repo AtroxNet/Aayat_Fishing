@@ -17,7 +17,8 @@ import { Button } from "@/components/ui/button";
 
 interface BaitRec {
   species: string;
-  topPick?: string;
+  topLiveBait?: string;
+  topArtificial?: string;
   liveBaits: string[];
   artificials: string[];
   bestTime: string;
@@ -115,9 +116,9 @@ function BaitCard({ rec }: { rec: BaitRec }) {
               </div>
               <ul className="space-y-1">
                 {(Array.isArray(rec.liveBaits) ? rec.liveBaits : []).map(b => (
-                  <li key={b} className={`flex items-start gap-1.5 text-sm ${b === rec.topPick ? "font-semibold text-amber-600 dark:text-amber-400" : "text-foreground"}`}>
-                    {b === rec.topPick
-                      ? <span className="mt-0.5 shrink-0 text-amber-500" title="Top pick for current conditions">⭐</span>
+                  <li key={b} className={`flex items-start gap-1.5 text-sm ${b === rec.topLiveBait ? "font-semibold text-amber-600" : "text-foreground"}`}>
+                    {b === rec.topLiveBait
+                      ? <span className="shrink-0" title="Best live bait for today">⭐</span>
                       : <span className="text-emerald-500 mt-0.5 shrink-0">•</span>}
                     {b}
                   </li>
@@ -131,9 +132,9 @@ function BaitCard({ rec }: { rec: BaitRec }) {
               </div>
               <ul className="space-y-1">
                 {(Array.isArray(rec.artificials) ? rec.artificials : []).map(a => (
-                  <li key={a} className={`flex items-start gap-1.5 text-sm ${a === rec.topPick ? "font-semibold text-amber-600 dark:text-amber-400" : "text-foreground"}`}>
-                    {a === rec.topPick
-                      ? <span className="mt-0.5 shrink-0 text-amber-500" title="Top pick for current conditions">⭐</span>
+                  <li key={a} className={`flex items-start gap-1.5 text-sm ${a === rec.topArtificial ? "font-semibold text-amber-600" : "text-foreground"}`}>
+                    {a === rec.topArtificial
+                      ? <span className="shrink-0" title="Best artificial for today">⭐</span>
                       : <span className="text-violet-400 mt-0.5 shrink-0">•</span>}
                     {a}
                   </li>

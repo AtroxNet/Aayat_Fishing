@@ -155,7 +155,8 @@ export const SearchLocationResponse = zod.object({
   "topSpecies": zod.array(zod.string()).optional().describe('Most common fish species at this location'),
   "baitRecommendations": zod.array(zod.object({
   "species": zod.string(),
-  "topPick": zod.string().describe('The single most effective bait or lure given all current conditions (must exactly match one item from liveBaits or artificials)'),
+  "topLiveBait": zod.string().describe('The single most effective live bait for this species given current conditions — must exactly match one item from liveBaits'),
+  "topArtificial": zod.string().describe('The single most effective artificial lure for this species given current conditions — must exactly match one item from artificials'),
   "liveBaits": zod.array(zod.string()).describe('Best live baits for this species at this location'),
   "artificials": zod.array(zod.string()).describe('Best artificial lures \/ soft plastics'),
   "bestTime": zod.string().describe('Best time of day or tidal phase to target this species'),

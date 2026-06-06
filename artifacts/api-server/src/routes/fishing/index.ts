@@ -397,7 +397,8 @@ Respond ONLY with valid JSON — no markdown, no explanation. Use this exact str
   "baitRecommendations": [
     {
       "species": "Largemouth Bass",
-      "topPick": "Texas-rigged Zoom Trick Worm (junebug/green pumpkin)",
+      "topLiveBait": "Live shiners (4-6 inch, freelined or under a float)",
+      "topArtificial": "Texas-rigged Zoom Trick Worm (junebug/green pumpkin)",
       "liveBaits": ["Live shiners (4-6 inch, freelined or under a float)", "Live perch on a weedless hook", "Live crawfish (hooked through the tail)"],
       "artificials": ["Texas-rigged Zoom Trick Worm (junebug/green pumpkin)", "Strike King Rage Craw (black/blue) on 3/8 oz jig head", "Booyah Pond Magic spinnerbait (white, 3/8 oz)", "Rapala Skitter Pop (frog) over lily pads"],
       "bestTime": "Dawn 6-8am and dusk 7-9pm; overcast mornings all day; avoid bright midday sun (bass go deep)",
@@ -405,7 +406,8 @@ Respond ONLY with valid JSON — no markdown, no explanation. Use this exact str
     },
     {
       "species": "Channel Catfish",
-      "topPick": "Chicken liver on a treble hook (weighted bottom rig)",
+      "topLiveBait": "Chicken liver on a treble hook (weighted bottom rig)",
+      "topArtificial": "Berkley PowerBait Catfish Chunks (blood scent)",
       "liveBaits": ["Chicken liver on a treble hook (weighted bottom rig)", "Live perch or bluegill (cut into chunks)", "Nightcrawlers on a slip-sinker rig", "Stink bait / dip bait on a sponge hook"],
       "artificials": ["Catfish Charlie dip bait", "Berkley PowerBait Catfish Chunks (blood scent)"],
       "bestTime": "Night fishing 9pm-2am is best; also productive 1-2 hours after a rain event stirs the bottom",
@@ -413,7 +415,8 @@ Respond ONLY with valid JSON — no markdown, no explanation. Use this exact str
     },
     {
       "species": "Bluegill",
-      "topPick": "Crickets under a small bobber",
+      "topLiveBait": "Crickets under a small bobber",
+      "topArtificial": "1/64 oz Mister Twister jig (chartreuse)",
       "liveBaits": ["Red wigglers (small piece on a #6 hook)", "Crickets under a small bobber", "Waxworms", "Small grass shrimp"],
       "artificials": ["1/64 oz Mister Twister jig (chartreuse)", "Small beetle spin (white, size 0)", "Panfish Assassin (1.5 inch, pink lemonade)"],
       "bestTime": "Mid-morning to early afternoon near structure and vegetation edges; beds in May-June in shallow water",
@@ -421,7 +424,8 @@ Respond ONLY with valid JSON — no markdown, no explanation. Use this exact str
     },
     {
       "species": "Crappie",
-      "topPick": "Live minnows (2-inch, hooked through back under a slip float)",
+      "topLiveBait": "Live minnows (2-inch, hooked through back under a slip float)",
+      "topArtificial": "Bobby Garland Baby Shad (monkey milk)",
       "liveBaits": ["Live minnows (2-inch, hooked through back under a slip float)", "Small fathead minnows"],
       "artificials": ["Berkley Crappie Nibble on 1/16 oz jig (pink/white)", "Bobby Garland Baby Shad (monkey milk)", "Small hair jig (white, 1/32 oz)"],
       "bestTime": "Early morning near dock structure and submerged brush; spring spawn (March-April) in shallows under 4 ft",
@@ -461,7 +465,8 @@ CRITICAL RULES:
 - All information must be useful and actionable — never say "unknown" or "data unavailable"
 - topSpecies: list EVERY species an angler realistically might catch at this location — not just the most popular. Include all of: primary targets (bass, catfish, trout, redfish, etc.), panfish and sunfish species (bluegill, redear, crappie, perch, etc.), incidental catches (gar, carp, buffalo, drum, etc.), and any region-specific species. For freshwater TX lakes include all sunfish varieties. For saltwater include drum, flounder, sheepshead, sand trout, croaker, etc. Aim for 8-15 species total — never truncate the list.
 - baitRecommendations: one entry for EVERY species in topSpecies, in the same order — no species should be missing
-- topPick: the single best bait or lure given today's conditions (water temp, clarity, pressure, season) — must be an exact copy of one item from liveBaits or artificials
+- topLiveBait: the single best live bait for today's conditions — must be an exact copy of one item from liveBaits
+- topArtificial: the single best artificial lure for today's conditions — must be an exact copy of one item from artificials
 - liveBaits: 3-5 specific options with rigging detail
 - artificials: 3-5 specific named lures with color and size (for species with no artificials like carp or buffalo, use "N/A — target with natural bait only")
 - overallRating: 1-10 fishing quality for TODAY (June 6, 2026)
