@@ -665,6 +665,63 @@ components:
           type: string
           description: One short pro tip for catching this species here
 
+    FishingZone:
+      type: object
+      required: [name, description, technique]
+      properties:
+        name:
+          type: string
+          description: Short label (e.g. "North Bank Shallows", "Deep Hole Center")
+        description:
+          type: string
+          description: Why fish hold here
+        technique:
+          type: string
+          description: Best technique for this zone
+
+    WaterProfile:
+      type: object
+      required: [estimatedDepthFt, estimatedAcres, bottomType, vegetation, waterColor, stockingHistory, fishingZones, accessPoints, insiderNotes]
+      properties:
+        estimatedDepthFt:
+          type: object
+          required: [shallow, deep, avg]
+          properties:
+            shallow:
+              type: number
+            deep:
+              type: number
+            avg:
+              type: number
+        estimatedAcres:
+          type: number
+          description: Approximate surface area
+        bottomType:
+          type: string
+          description: e.g. "soft mud with some gravel near inlet"
+        vegetation:
+          type: array
+          items:
+            type: string
+          description: Types of aquatic plants present (lily pads, hydrilla, cattails, etc.)
+        waterColor:
+          type: string
+          description: e.g. "dark tannic green", "murky brown", "clear"
+        stockingHistory:
+          type: string
+          description: Likely stocking history and source (managed HOA, TPWD stocked, natural population, etc.)
+        fishingZones:
+          type: array
+          items:
+            $ref: "#/components/schemas/FishingZone"
+          description: 3-5 specific spots within this water body
+        accessPoints:
+          type: string
+          description: How to access the water (bank fishing only, dock, etc.)
+        insiderNotes:
+          type: string
+          description: Additional local knowledge about this specific water body
+
     LocationSearchResult:
       type: object
       required: [resolvedName, latitude, longitude, waterBodyType, region, conditions]
@@ -691,5 +748,8 @@ components:
           items:
             $ref: "#/components/schemas/BaitRecommendation"
           description: Live bait and lure guide per species
+        waterProfile:
+          $ref: "#/components/schemas/WaterProfile"
+          description: Detailed water body profile (present for lakes, ponds, and rivers)
         conditions:
           $ref: "#/components/schemas/FishingConditions"

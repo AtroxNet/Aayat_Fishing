@@ -160,6 +160,25 @@ export const SearchLocationResponse = zod.object({
   "bestTime": zod.string().describe('Best time of day or tidal phase to target this species'),
   "tip": zod.string().describe('One short pro tip for catching this species here')
 })).optional().describe('Live bait and lure guide per species'),
+  "waterProfile": zod.object({
+  "estimatedDepthFt": zod.object({
+  "shallow": zod.number(),
+  "deep": zod.number(),
+  "avg": zod.number()
+}),
+  "estimatedAcres": zod.number().describe('Approximate surface area'),
+  "bottomType": zod.string().describe('e.g. \"soft mud with some gravel near inlet\"'),
+  "vegetation": zod.array(zod.string()).describe('Types of aquatic plants present (lily pads, hydrilla, cattails, etc.)'),
+  "waterColor": zod.string().describe('e.g. \"dark tannic green\", \"murky brown\", \"clear\"'),
+  "stockingHistory": zod.string().describe('Likely stocking history and source (managed HOA, TPWD stocked, natural population, etc.)'),
+  "fishingZones": zod.array(zod.object({
+  "name": zod.string().describe('Short label (e.g. \"North Bank Shallows\", \"Deep Hole Center\")'),
+  "description": zod.string().describe('Why fish hold here'),
+  "technique": zod.string().describe('Best technique for this zone')
+})).describe('3-5 specific spots within this water body'),
+  "accessPoints": zod.string().describe('How to access the water (bank fishing only, dock, etc.)'),
+  "insiderNotes": zod.string().describe('Additional local knowledge about this specific water body')
+}).optional().describe('Detailed water body profile (present for lakes, ponds, and rivers)'),
   "conditions": zod.object({
   "windSpeed": zod.number(),
   "windDirection": zod.string(),

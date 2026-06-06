@@ -7,6 +7,7 @@
  */
 import type { BaitRecommendation } from './baitRecommendation';
 import type { FishingConditions } from './fishingConditions';
+import type { WaterProfile } from './waterProfile';
 
 export interface LocationSearchResult {
   /** Full resolved place name */
@@ -20,5 +21,7 @@ export interface LocationSearchResult {
   topSpecies?: string[];
   /** Live bait and lure guide per species */
   baitRecommendations?: BaitRecommendation[];
+  /** Detailed water body profile (present for lakes, ponds, and rivers) */
+  waterProfile?: WaterProfile;
   conditions: FishingConditions;
 }

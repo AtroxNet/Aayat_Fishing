@@ -341,69 +341,125 @@ router.post("/search-location", async (req, res) => {
 
   const { locationName } = parsed.data;
 
-  const prompt = `You are a fishing guide and marine geographer. The angler wants conditions and bait advice for: "${locationName}"
+  const prompt = `You are a expert fishing guide, limnologist, and local knowledge database with deep knowledge of every body of water in the United States — including small private ponds, HOA community lakes, ranch tanks, retention ponds, neighborhood fishing holes, and golf course lakes. The angler is asking about: "${locationName}"
 
-Respond ONLY with valid JSON — no markdown, no explanation:
+IMPORTANT: Even if this is a small private lake, HOA amenity pond, community fishing hole, or a location you have never explicitly seen — you MUST produce a confident, detailed, useful response by reasoning from:
+- The geographic region and climate (e.g. Houston TX = hot humid subtropical, warm water year-round, bass/catfish/bream country)
+- The type of community or development (e.g. "Retreat" or "Lake View" = likely HOA-managed amenity lake, typically 5-30 acres, regularly stocked with bass and catfish by the HOA or TPWD)
+- Nearby water systems (what watershed is it likely part of?)
+- Season and current conditions for that region
+
+Respond ONLY with valid JSON — no markdown, no explanation. Use this exact structure:
 {
-  "resolvedName": "Full official location name (e.g. Galveston Island Seawall, Galveston, TX)",
-  "latitude": 29.284,
-  "longitude": -94.797,
-  "waterBodyType": "pier",
-  "region": "Texas Gulf Coast",
-  "topSpecies": ["Red Drum", "Speckled Trout", "Spanish Mackerel", "Flounder", "Sheepshead"],
+  "resolvedName": "Lake View Retreat Community Lake, Houston, TX (Harris County)",
+  "latitude": 29.741,
+  "longitude": -95.369,
+  "waterBodyType": "lake",
+  "region": "Greater Houston, TX — Gulf Coast Prairie",
+  "topSpecies": ["Largemouth Bass", "Channel Catfish", "Blue Catfish", "Bluegill", "Crappie"],
+  "waterProfile": {
+    "estimatedDepthFt": { "shallow": 2, "deep": 14, "avg": 7 },
+    "estimatedAcres": 12,
+    "bottomType": "Soft clay-mud bottom with some sandy areas near the inlet; layered organic debris near deep hole",
+    "vegetation": ["Hydrilla", "Cattails along north bank", "Lily pads in coves", "Submerged grass beds"],
+    "waterColor": "Murky green-brown — typical Houston-area clay-stained water",
+    "stockingHistory": "Likely HOA-managed; stocked annually with Florida-strain largemouth bass fingerlings and channel catfish by a private fish farm or TPWD; bluegill and crappie naturally reproducing",
+    "fishingZones": [
+      {
+        "name": "North Bank Cove",
+        "description": "Shallow 2-4 ft cove with lily pads and overhanging brush — prime bass ambush zone, especially at dawn",
+        "technique": "Pitch a Texas-rigged creature bait or weedless frog into the pads; work slowly along the edge"
+      },
+      {
+        "name": "Deep Center Hole",
+        "description": "Deepest point (12-14 ft) holds catfish and crappie suspended at 6-8 ft in summer heat",
+        "technique": "Drop a live perch or cut bream on a slip-sinker rig to the bottom for catfish; crappie respond to 1/16 oz jigs vertically jigged"
+      },
+      {
+        "name": "Inlet/Drainage Structure",
+        "description": "Any culvert, pipe, or drainage inlet concentrates baitfish and draws bass, catfish, and crappie — especially after rain",
+        "technique": "Cast a 3-inch curly tail grub or small crankbait tight to the structure"
+      },
+      {
+        "name": "South Dock & Pier",
+        "description": "Structure creates shade and attracts baitfish; crappie suspend under dock boards year-round",
+        "technique": "Drop a live minnow under a small float or jig vertically with a 1/8 oz tube jig in chartreuse"
+      },
+      {
+        "name": "Grass Flat East Shore",
+        "description": "Submerged grass holds bass in early morning and late evening — fish move shallow to feed",
+        "technique": "Slow-roll a 3/8 oz spinnerbait (white/chartreuse) just over the grass tops at first light"
+      }
+    ],
+    "accessPoints": "Bank fishing along community walking path; HOA dock on south end; no motorized boats — kayaks and float tubes may be permitted with HOA approval",
+    "insiderNotes": "HOA community lakes in the Houston area are typically stocked every spring. Fishing pressure is light since most residents don\u2019t fish. Bass tend to be eager biters and can reach 4-6 lbs in managed ponds. Always check HOA rules — some require a fishing permit or limit catch-and-keep. Morning and evening fish best in summer; midday fish go deep and slow."
+  },
   "baitRecommendations": [
     {
-      "species": "Red Drum",
-      "liveBaits": ["Live mullet", "Live shrimp", "Blue crab halves", "Menhaden"],
-      "artificials": ["Gold spoon (1/2 oz)", "DOA Shrimp (glow)", "Z-Man ShrimpZ (new penny)", "Redfish Magic spinner"],
-      "bestTime": "Early morning on incoming tide, or 1 hour before/after high tide",
-      "tip": "Pin a live shrimp under a popping cork over grass flats at first light — redfish can't resist the commotion."
+      "species": "Largemouth Bass",
+      "liveBaits": ["Live shiners (4-6 inch, freelined or under a float)", "Live perch on a weedless hook", "Live crawfish (hooked through the tail)"],
+      "artificials": ["Texas-rigged Zoom Trick Worm (junebug/green pumpkin)", "Strike King Rage Craw (black/blue) on 3/8 oz jig head", "Booyah Pond Magic spinnerbait (white, 3/8 oz)", "Rapala Skitter Pop (frog) over lily pads"],
+      "bestTime": "Dawn 6-8am and dusk 7-9pm; overcast mornings all day; avoid bright midday sun (bass go deep)",
+      "tip": "In murky HOA lakes, slow down your retrieve and use high-contrast colors — chartreuse and black/blue — so bass can locate your bait by vibration and color contrast."
     },
     {
-      "species": "Speckled Trout",
-      "liveBaits": ["Live shrimp (hooked through the horn)", "Live croaker", "Finger mullet"],
-      "artificials": ["Mirrolure Lil John (bone/chartreuse)", "Bass Assassin (opening night)", "Rapala X-Rap (glass ghost)"],
-      "bestTime": "Dawn and dusk; slack tide periods near structure",
-      "tip": "Work a Mirrolure with a twitch-pause-twitch retrieve along the weed edge — trout ambush prey at the grass line."
+      "species": "Channel Catfish",
+      "liveBaits": ["Chicken liver on a treble hook (weighted bottom rig)", "Live perch or bluegill (cut into chunks)", "Nightcrawlers on a slip-sinker rig", "Stink bait / dip bait on a sponge hook"],
+      "artificials": ["Catfish Charlie dip bait", "Berkley PowerBait Catfish Chunks (blood scent)"],
+      "bestTime": "Night fishing 9pm-2am is best; also productive 1-2 hours after a rain event stirs the bottom",
+      "tip": "Position your bait near the deepest point of the lake at night — channel catfish in HOA ponds patrol the bottom of the deep hole after dark."
+    },
+    {
+      "species": "Bluegill",
+      "liveBaits": ["Red wigglers (small piece on a #6 hook)", "Crickets under a small bobber", "Waxworms", "Small grass shrimp"],
+      "artificials": ["1/64 oz Mister Twister jig (chartreuse)", "Small beetle spin (white, size 0)", "Panfish Assassin (1.5 inch, pink lemonade)"],
+      "bestTime": "Mid-morning to early afternoon near structure and vegetation edges; beds in May-June in shallow water",
+      "tip": "Bluegill in managed ponds are aggressive — a small cricket under a tiny bobber near the lily pad edge will get bites every few minutes."
+    },
+    {
+      "species": "Crappie",
+      "liveBaits": ["Live minnows (2-inch, hooked through back under a slip float)", "Small fathead minnows"],
+      "artificials": ["Berkley Crappie Nibble on 1/16 oz jig (pink/white)", "Bobby Garland Baby Shad (monkey milk)", "Small hair jig (white, 1/32 oz)"],
+      "bestTime": "Early morning near dock structure and submerged brush; spring spawn (March-April) in shallows under 4 ft",
+      "tip": "Crappie suspend at a specific depth — once you find the depth where you get bites, stay at that exact depth and move laterally around the dock structure."
     }
   ],
   "conditions": {
-    "windSpeed": 12,
-    "windDirection": "SSE",
-    "barometricPressure": 30.02,
-    "waterTemp": 78,
-    "tidalPhase": "Incoming - 2 hours to high tide",
-    "waveHeight": 2.5,
-    "salinity": 28,
-    "waterClarity": "slightly murky",
-    "overallRating": 8,
-    "activityForecast": "Excellent - rising barometer with incoming tide. Redfish and trout actively feeding on grass flats.",
+    "windSpeed": 8,
+    "windDirection": "SE",
+    "barometricPressure": 30.05,
+    "waterTemp": 82,
+    "tidalPhase": "N/A - Freshwater",
+    "waveHeight": null,
+    "salinity": null,
+    "waterClarity": "murky",
+    "overallRating": 7,
+    "activityForecast": "Good bass and catfish action expected. Water temp at 82°F pushes bass into early morning feeding windows. Overcast days with SE winds will improve bite all day. Catfish will be active after dark near the deep hole. Pressure is stable — expect consistent action.",
     "tideChart": [
-      {"time": "06:00", "heightFt": 0.8, "type": "low"},
-      {"time": "09:30", "heightFt": 2.1, "type": "rising"},
-      {"time": "12:15", "heightFt": 3.4, "type": "high"},
-      {"time": "15:00", "heightFt": 2.0, "type": "falling"},
-      {"time": "18:30", "heightFt": 0.6, "type": "low"},
-      {"time": "21:00", "heightFt": 1.8, "type": "rising"},
-      {"time": "23:59", "heightFt": 3.0, "type": "high"}
+      {"time": "05:00", "heightFt": 0, "type": "n/a"},
+      {"time": "09:00", "heightFt": 0, "type": "n/a"},
+      {"time": "13:00", "heightFt": 0, "type": "n/a"},
+      {"time": "17:00", "heightFt": 0, "type": "n/a"},
+      {"time": "21:00", "heightFt": 0, "type": "n/a"}
     ]
   }
 }
 
-Rules:
-- waterBodyType must be one of: pier, surf, bank, jetty, pond, lake, river, ocean, bay, estuary
-- Use real geographic coordinates for the location
-- Conditions should be realistic for June 6, 2026 at this location's climate
-- topSpecies should be the 4-6 most commonly caught fish at this specific location
-- baitRecommendations must have one entry for EACH species in topSpecies (same count, same order)
-- liveBaits: 3-5 specific live/natural baits that work best at this exact location and season (include rigging style when relevant, e.g. "Live shrimp under a popping cork")
-- artificials: 3-4 specific lure names with color/size details that work here
-- bestTime: specific tidal phase, time of day, or condition trigger
-- tip: one sentence of actionable local knowledge an angler can use immediately
-- activityForecast must be specific and useful to an angler (mention tidal phase, species activity, best techniques)
-- overallRating is 1-10 fishing quality
-- tideChart must have 6-8 points covering the full day
-- If the location is a freshwater body (lake, pond, river), set waveHeight and salinity to null and tidalPhase to "N/A - Freshwater"; for freshwater liveBaits use nightcrawlers, minnows, crayfish, etc.`;
+CRITICAL RULES:
+- waterBodyType for small private/community water: use "lake" for named community lakes (>5 acres), "pond" for smaller private water (<5 acres), "river" for streams/bayous
+- If it is freshwater: waveHeight=null, salinity=null, tidalPhase="N/A - Freshwater", tideChart entries all have heightFt=0 and type="n/a"
+- For coastal/saltwater: normal tideChart with real tide data
+- waterProfile MUST be included for any lake, pond, river, or stream; omit only for ocean/surf/pier saltwater locations
+- fishingZones: always 4-5 specific named spots with exact techniques — be as specific as possible about the micro-habitat
+- stockingHistory: reason from the type of community and region — HOA lakes in TX are almost always stocked by HOA management or TPWD; ranch ponds are stocked by landowner; retention ponds may have natural populations only
+- insiderNotes: include HOA/access considerations, pressure level, size expectations for the species, any local quirks
+- For locations you cannot precisely identify by name (small private ponds, community lakes): set latitude/longitude to the approximate centroid of the city/neighborhood mentioned, note it is estimated in resolvedName, and produce a fully detailed profile based on regional knowledge
+- All information must be useful and actionable — never say "unknown" or "data unavailable"
+- baitRecommendations: one entry per species in topSpecies, in the same order
+- liveBaits: 3-5 specific options with rigging detail
+- artificials: 3-5 specific named lures with color and size
+- overallRating: 1-10 fishing quality for TODAY (June 6, 2026)
+- activityForecast: specific, useful, mentions which species are active and why`;
 
   try {
     const result = await callAI([{ role: "user", content: prompt }]);

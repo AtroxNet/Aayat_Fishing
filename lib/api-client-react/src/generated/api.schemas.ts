@@ -289,6 +289,41 @@ export interface BaitRecommendation {
   tip: string;
 }
 
+export interface FishingZone {
+  /** Short label (e.g. "North Bank Shallows", "Deep Hole Center") */
+  name: string;
+  /** Why fish hold here */
+  description: string;
+  /** Best technique for this zone */
+  technique: string;
+}
+
+export type WaterProfileEstimatedDepthFt = {
+  shallow: number;
+  deep: number;
+  avg: number;
+};
+
+export interface WaterProfile {
+  estimatedDepthFt: WaterProfileEstimatedDepthFt;
+  /** Approximate surface area */
+  estimatedAcres: number;
+  /** e.g. "soft mud with some gravel near inlet" */
+  bottomType: string;
+  /** Types of aquatic plants present (lily pads, hydrilla, cattails, etc.) */
+  vegetation: string[];
+  /** e.g. "dark tannic green", "murky brown", "clear" */
+  waterColor: string;
+  /** Likely stocking history and source (managed HOA, TPWD stocked, natural population, etc.) */
+  stockingHistory: string;
+  /** 3-5 specific spots within this water body */
+  fishingZones: FishingZone[];
+  /** How to access the water (bank fishing only, dock, etc.) */
+  accessPoints: string;
+  /** Additional local knowledge about this specific water body */
+  insiderNotes: string;
+}
+
 export interface LocationSearchResult {
   /** Full resolved place name */
   resolvedName: string;
@@ -301,6 +336,8 @@ export interface LocationSearchResult {
   topSpecies?: string[];
   /** Live bait and lure guide per species */
   baitRecommendations?: BaitRecommendation[];
+  /** Detailed water body profile (present for lakes, ponds, and rivers) */
+  waterProfile?: WaterProfile;
   conditions: FishingConditions;
 }
 
