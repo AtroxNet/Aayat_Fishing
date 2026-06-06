@@ -32,3 +32,16 @@ export const catchesTable = pgTable("catches", {
 export const insertCatchSchema = createInsertSchema(catchesTable).omit({ id: true, caughtAt: true });
 export type InsertCatch = z.infer<typeof insertCatchSchema>;
 export type CatchEntry = typeof catchesTable.$inferSelect;
+
+export const locationObservationsTable = pgTable("location_observations", {
+  id: serial("id").primaryKey(),
+  locationName: text("location_name").notNull(),
+  resolvedName: text("resolved_name").notNull(),
+  species: text("species").notNull(),
+  notes: text("notes"),
+  observedAt: timestamp("observed_at").defaultNow().notNull(),
+});
+
+export const insertLocationObservationSchema = createInsertSchema(locationObservationsTable).omit({ id: true, observedAt: true });
+export type InsertLocationObservation = z.infer<typeof insertLocationObservationSchema>;
+export type LocationObservation = typeof locationObservationsTable.$inferSelect;

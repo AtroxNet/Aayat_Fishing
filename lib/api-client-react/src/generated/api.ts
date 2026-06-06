@@ -31,7 +31,10 @@ import type {
   FishingConditions,
   FishingSpot,
   FishingSpotInput,
+  GetLocationObservationsParams,
   HealthStatus,
+  LocationObservation,
+  LocationObservationInput,
   LocationSearchInput,
   LocationSearchResult,
   RigRecommendations,
@@ -1071,4 +1074,229 @@ export function useGetCatchStats<TData = Awaited<ReturnType<typeof getCatchStats
 
 
 
+
+export const getGetLocationObservationsUrl = (params: GetLocationObservationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/location-observations?${stringifiedParams}` : `/api/location-observations`
+}
+
+/**
+ * @summary Get all species observed by the user at a location
+ */
+export const getLocationObservations = async (params: GetLocationObservationsParams, options?: RequestInit): Promise<LocationObservation[]> => {
+
+  return customFetch<LocationObservation[]>(getGetLocationObservationsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLocationObservationsQueryKey = (params?: GetLocationObservationsParams,) => {
+    return [
+    `/api/location-observations`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetLocationObservationsQueryOptions = <TData = Awaited<ReturnType<typeof getLocationObservations>>, TError = ErrorType<unknown>>(params: GetLocationObservationsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLocationObservations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLocationObservationsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLocationObservations>>> = ({ signal }) => getLocationObservations(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLocationObservations>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLocationObservationsQueryResult = NonNullable<Awaited<ReturnType<typeof getLocationObservations>>>
+export type GetLocationObservationsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get all species observed by the user at a location
+ */
+
+export function useGetLocationObservations<TData = Awaited<ReturnType<typeof getLocationObservations>>, TError = ErrorType<unknown>>(
+ params: GetLocationObservationsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLocationObservations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLocationObservationsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getAddLocationObservationUrl = () => {
+
+
+
+
+  return `/api/location-observations`
+}
+
+/**
+ * @summary Log a species observed at a location
+ */
+export const addLocationObservation = async (locationObservationInput: LocationObservationInput, options?: RequestInit): Promise<LocationObservation> => {
+
+  return customFetch<LocationObservation>(getAddLocationObservationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      locationObservationInput,)
+  }
+);}
+
+
+
+
+export const getAddLocationObservationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addLocationObservation>>, TError,{data: BodyType<LocationObservationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addLocationObservation>>, TError,{data: BodyType<LocationObservationInput>}, TContext> => {
+
+const mutationKey = ['addLocationObservation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addLocationObservation>>, {data: BodyType<LocationObservationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  addLocationObservation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddLocationObservationMutationResult = NonNullable<Awaited<ReturnType<typeof addLocationObservation>>>
+    export type AddLocationObservationMutationBody = BodyType<LocationObservationInput>
+    export type AddLocationObservationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Log a species observed at a location
+ */
+export const useAddLocationObservation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addLocationObservation>>, TError,{data: BodyType<LocationObservationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof addLocationObservation>>,
+        TError,
+        {data: BodyType<LocationObservationInput>},
+        TContext
+      > => {
+      return useMutation(getAddLocationObservationMutationOptions(options));
+    }
+
+export const getDeleteLocationObservationUrl = (id: number,) => {
+
+
+
+
+  return `/api/location-observations/${id}`
+}
+
+/**
+ * @summary Remove a species observation
+ */
+export const deleteLocationObservation = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteLocationObservationUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteLocationObservationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLocationObservation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteLocationObservation>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteLocationObservation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteLocationObservation>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteLocationObservation(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteLocationObservationMutationResult = NonNullable<Awaited<ReturnType<typeof deleteLocationObservation>>>
+
+    export type DeleteLocationObservationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Remove a species observation
+ */
+export const useDeleteLocationObservation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLocationObservation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteLocationObservation>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteLocationObservationMutationOptions(options));
+    }
 

@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout";
 import { LocationSearch } from "@/components/location-search";
+import { MyCatchesHere } from "@/components/my-catches-here";
 import { useGetConditions } from "@workspace/api-client-react";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -519,13 +520,22 @@ export default function Dashboard() {
             {[1, 2, 3, 4, 5].map(i => <Skeleton key={i} className="h-40 w-full bg-card" />)}
           </div>
         ) : displayConditions ? (
-          <ConditionsGrid
-            conditions={displayConditions}
-            resolvedName={activeLocation?.resolvedName}
-            topSpecies={activeLocation?.topSpecies}
-            baitRecommendations={activeLocation?.baitRecommendations}
-            waterProfile={activeLocation?.waterProfile}
-          />
+          <>
+            <ConditionsGrid
+              conditions={displayConditions}
+              resolvedName={activeLocation?.resolvedName}
+              topSpecies={activeLocation?.topSpecies}
+              baitRecommendations={activeLocation?.baitRecommendations}
+              waterProfile={activeLocation?.waterProfile}
+            />
+            {activeLocation && (
+              <MyCatchesHere
+                locationName={activeLocation.resolvedName}
+                resolvedName={activeLocation.resolvedName}
+                aiSpecies={activeLocation.topSpecies ?? []}
+              />
+            )}
+          </>
         ) : (
           <div className="text-center py-12 text-muted-foreground">
             Search a location above to see conditions

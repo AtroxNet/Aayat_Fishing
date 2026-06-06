@@ -257,6 +257,59 @@ paths:
               schema:
                 $ref: "#/components/schemas/CatchStats"
 
+  /location-observations:
+    get:
+      operationId: getLocationObservations
+      tags: [fishing]
+      summary: Get all species observed by the user at a location
+      parameters:
+        - name: locationName
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of observed species
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LocationObservation"
+    post:
+      operationId: addLocationObservation
+      tags: [fishing]
+      summary: Log a species observed at a location
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LocationObservationInput"
+      responses:
+        "201":
+          description: Observation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LocationObservation"
+
+  /location-observations/{id}:
+    delete:
+      operationId: deleteLocationObservation
+      tags: [fishing]
+      summary: Remove a species observation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
 components:
   schemas:
     HealthStatus:
@@ -633,6 +686,36 @@ components:
           type: object
           additionalProperties:
             type: integer
+
+    LocationObservation:
+      type: object
+      required: [id, locationName, resolvedName, species, observedAt]
+      properties:
+        id:
+          type: integer
+        locationName:
+          type: string
+        resolvedName:
+          type: string
+        species:
+          type: string
+        notes:
+          type: ["string", "null"]
+        observedAt:
+          type: string
+
+    LocationObservationInput:
+      type: object
+      required: [locationName, resolvedName, species]
+      properties:
+        locationName:
+          type: string
+        resolvedName:
+          type: string
+        species:
+          type: string
+        notes:
+          type: ["string", "null"]
 
     LocationSearchInput:
       type: object

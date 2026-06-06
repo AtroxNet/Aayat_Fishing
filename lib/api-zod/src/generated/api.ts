@@ -307,3 +307,40 @@ export const GetCatchStatsResponse = zod.object({
 })
 
 
+/**
+ * @summary Get all species observed by the user at a location
+ */
+export const GetLocationObservationsQueryParams = zod.object({
+  "locationName": zod.coerce.string()
+})
+
+export const GetLocationObservationsResponseItem = zod.object({
+  "id": zod.number(),
+  "locationName": zod.string(),
+  "resolvedName": zod.string(),
+  "species": zod.string(),
+  "notes": zod.string().nullish(),
+  "observedAt": zod.string()
+})
+export const GetLocationObservationsResponse = zod.array(GetLocationObservationsResponseItem)
+
+
+/**
+ * @summary Log a species observed at a location
+ */
+export const AddLocationObservationBody = zod.object({
+  "locationName": zod.string(),
+  "resolvedName": zod.string(),
+  "species": zod.string(),
+  "notes": zod.string().nullish()
+})
+
+
+/**
+ * @summary Remove a species observation
+ */
+export const DeleteLocationObservationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+

@@ -272,6 +272,24 @@ export interface CatchStats {
   catchesByWaterType: CatchStatsCatchesByWaterType;
 }
 
+export interface LocationObservation {
+  id: number;
+  locationName: string;
+  resolvedName: string;
+  species: string;
+  /** @nullable */
+  notes?: string | null;
+  observedAt: string;
+}
+
+export interface LocationObservationInput {
+  locationName: string;
+  resolvedName: string;
+  species: string;
+  /** @nullable */
+  notes?: string | null;
+}
+
 export interface LocationSearchInput {
   /** Name of any body of water or fishing location (e.g. "Galveston Beach", "Lake Tahoe", "Mississippi River New Orleans") */
   locationName: string;
@@ -340,4 +358,8 @@ export interface LocationSearchResult {
   waterProfile?: WaterProfile;
   conditions: FishingConditions;
 }
+
+export type GetLocationObservationsParams = {
+locationName: string;
+};
 
