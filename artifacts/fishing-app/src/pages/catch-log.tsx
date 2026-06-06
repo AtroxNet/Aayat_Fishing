@@ -225,7 +225,7 @@ export default function CatchLog() {
                             onClick={() => handleDelete(entry.id)}
                             disabled={deletingId === entry.id}
                             data-testid={`button-delete-catch-${entry.id}`}
-                            className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1.5 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive disabled:opacity-40"
+                            className="p-1.5 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive disabled:opacity-40 transition-colors"
                             title="Delete this catch"
                           >
                             <Trash2 className="w-4 h-4" />
