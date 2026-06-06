@@ -7,6 +7,7 @@ import {
   GetCastAngleBody,
   AnalyzeWaterDepthBody,
   GetConditionsBody,
+  SearchLocationBody,
 } from "@workspace/api-zod";
 
 const router = Router();
@@ -328,6 +329,72 @@ Base conditions on the geographic location (coastal TX, FL, NC, etc. based on la
   } catch (err) {
     req.log.error({ err }, "Conditions fetch failed");
     res.status(500).json({ error: "Failed to fetch conditions" });
+  }
+});
+
+router.post("/search-location", async (req, res) => {
+  const parsed = SearchLocationBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request body" });
+    return;
+  }
+
+  const { locationName } = parsed.data;
+
+  const prompt = `You are a fishing guide and marine geographer. The angler wants conditions for: "${locationName}"
+
+Respond ONLY with valid JSON — no markdown, no explanation:
+{
+  "resolvedName": "Full official location name (e.g. Galveston Island Seawall, Galveston, TX)",
+  "latitude": 29.284,
+  "longitude": -94.797,
+  "waterBodyType": "pier",
+  "region": "Texas Gulf Coast",
+  "topSpecies": ["Red Drum", "Speckled Trout", "Spanish Mackerel", "Flounder", "Sheepshead"],
+  "conditions": {
+    "windSpeed": 12,
+    "windDirection": "SSE",
+    "barometricPressure": 30.02,
+    "waterTemp": 78,
+    "tidalPhase": "Incoming - 2 hours to high tide",
+    "waveHeight": 2.5,
+    "salinity": 28,
+    "waterClarity": "slightly murky",
+    "overallRating": 8,
+    "activityForecast": "Excellent - rising barometer with incoming tide. Redfish and trout actively feeding on grass flats.",
+    "tideChart": [
+      {"time": "06:00", "heightFt": 0.8, "type": "low"},
+      {"time": "09:30", "heightFt": 2.1, "type": "rising"},
+      {"time": "12:15", "heightFt": 3.4, "type": "high"},
+      {"time": "15:00", "heightFt": 2.0, "type": "falling"},
+      {"time": "18:30", "heightFt": 0.6, "type": "low"},
+      {"time": "21:00", "heightFt": 1.8, "type": "rising"},
+      {"time": "23:59", "heightFt": 3.0, "type": "high"}
+    ]
+  }
+}
+
+Rules:
+- waterBodyType must be one of: pier, surf, bank, jetty, pond, lake, river, ocean, bay, estuary
+- Use real geographic coordinates for the location
+- Conditions should be realistic for June 6, 2026 at this location's climate
+- topSpecies should be the 4-6 most commonly caught fish at this specific location
+- activityForecast must be specific and useful to an angler (mention tidal phase, species activity, best techniques)
+- overallRating is 1-10 fishing quality
+- tideChart must have 6-8 points covering the full day
+- If the location is a freshwater body (lake, pond, river), set waveHeight and salinity to null and tidalPhase to "N/A - Freshwater"`;
+
+  try {
+    const result = await callAI([{ role: "user", content: prompt }]);
+    const data = parseJSON(result, null);
+    if (!data) {
+      res.status(500).json({ error: "Could not resolve location" });
+      return;
+    }
+    res.json(data);
+  } catch (err) {
+    req.log.error({ err }, "Location search failed");
+    res.status(500).json({ error: "Location search failed" });
   }
 });
 

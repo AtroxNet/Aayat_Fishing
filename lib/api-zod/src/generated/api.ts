@@ -140,6 +140,40 @@ export const AnalyzeWaterDepthResponse = zod.object({
 
 
 /**
+ * @summary Search any body of water by name and get full fishing conditions
+ */
+export const SearchLocationBody = zod.object({
+  "locationName": zod.string().describe('Name of any body of water or fishing location (e.g. \"Galveston Beach\", \"Lake Tahoe\", \"Mississippi River New Orleans\")')
+})
+
+export const SearchLocationResponse = zod.object({
+  "resolvedName": zod.string().describe('Full resolved place name'),
+  "latitude": zod.number(),
+  "longitude": zod.number(),
+  "waterBodyType": zod.string(),
+  "region": zod.string().describe('State\/region description'),
+  "topSpecies": zod.array(zod.string()).optional().describe('Most common fish species at this location'),
+  "conditions": zod.object({
+  "windSpeed": zod.number(),
+  "windDirection": zod.string(),
+  "barometricPressure": zod.number(),
+  "waterTemp": zod.number().nullable(),
+  "tidalPhase": zod.string(),
+  "waveHeight": zod.number().nullish(),
+  "salinity": zod.number().nullish(),
+  "waterClarity": zod.string().optional(),
+  "overallRating": zod.number().describe('1-10 fishing rating'),
+  "activityForecast": zod.string(),
+  "tideChart": zod.array(zod.object({
+  "time": zod.string(),
+  "heightFt": zod.number(),
+  "type": zod.string()
+})).optional()
+})
+})
+
+
+/**
  * @summary Get live fishing conditions for a location
  */
 export const GetConditionsBody = zod.object({

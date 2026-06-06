@@ -20,6 +20,8 @@ export * from './fishingSpot';
 export * from './fishingSpotInput';
 export * from './fishZone';
 export * from './healthStatus';
+export * from './locationSearchInput';
+export * from './locationSearchResult';
 export * from './rigDetail';
 export * from './rigRecommendations';
 export * from './rigRequestInput';

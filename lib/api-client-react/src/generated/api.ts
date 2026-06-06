@@ -32,6 +32,8 @@ import type {
   FishingSpot,
   FishingSpotInput,
   HealthStatus,
+  LocationSearchInput,
+  LocationSearchResult,
   RigRecommendations,
   RigRequestInput,
   RodAnalysis,
@@ -483,6 +485,77 @@ export const useAnalyzeWaterDepth = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getAnalyzeWaterDepthMutationOptions(options));
+    }
+
+export const getSearchLocationUrl = () => {
+
+
+
+
+  return `/api/fishing/search-location`
+}
+
+/**
+ * @summary Search any body of water by name and get full fishing conditions
+ */
+export const searchLocation = async (locationSearchInput: LocationSearchInput, options?: RequestInit): Promise<LocationSearchResult> => {
+
+  return customFetch<LocationSearchResult>(getSearchLocationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      locationSearchInput,)
+  }
+);}
+
+
+
+
+export const getSearchLocationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof searchLocation>>, TError,{data: BodyType<LocationSearchInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof searchLocation>>, TError,{data: BodyType<LocationSearchInput>}, TContext> => {
+
+const mutationKey = ['searchLocation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof searchLocation>>, {data: BodyType<LocationSearchInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  searchLocation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SearchLocationMutationResult = NonNullable<Awaited<ReturnType<typeof searchLocation>>>
+    export type SearchLocationMutationBody = BodyType<LocationSearchInput>
+    export type SearchLocationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Search any body of water by name and get full fishing conditions
+ */
+export const useSearchLocation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof searchLocation>>, TError,{data: BodyType<LocationSearchInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof searchLocation>>,
+        TError,
+        {data: BodyType<LocationSearchInput>},
+        TContext
+      > => {
+      return useMutation(getSearchLocationMutationOptions(options));
     }
 
 export const getGetConditionsUrl = () => {

@@ -272,3 +272,21 @@ export interface CatchStats {
   catchesByWaterType: CatchStatsCatchesByWaterType;
 }
 
+export interface LocationSearchInput {
+  /** Name of any body of water or fishing location (e.g. "Galveston Beach", "Lake Tahoe", "Mississippi River New Orleans") */
+  locationName: string;
+}
+
+export interface LocationSearchResult {
+  /** Full resolved place name */
+  resolvedName: string;
+  latitude: number;
+  longitude: number;
+  waterBodyType: string;
+  /** State/region description */
+  region: string;
+  /** Most common fish species at this location */
+  topSpecies?: string[];
+  conditions: FishingConditions;
+}
+

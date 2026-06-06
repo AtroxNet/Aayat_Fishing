@@ -127,6 +127,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/WaterAnalysis"
 
+  /fishing/search-location:
+    post:
+      operationId: searchLocation
+      tags: [fishing]
+      summary: Search any body of water by name and get full fishing conditions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LocationSearchInput"
+      responses:
+        "200":
+          description: Location search result with conditions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LocationSearchResult"
+
   /fishing/conditions:
     post:
       operationId: getConditions
@@ -614,3 +633,35 @@ components:
           type: object
           additionalProperties:
             type: integer
+
+    LocationSearchInput:
+      type: object
+      required: [locationName]
+      properties:
+        locationName:
+          type: string
+          description: Name of any body of water or fishing location (e.g. "Galveston Beach", "Lake Tahoe", "Mississippi River New Orleans")
+
+    LocationSearchResult:
+      type: object
+      required: [resolvedName, latitude, longitude, waterBodyType, region, conditions]
+      properties:
+        resolvedName:
+          type: string
+          description: Full resolved place name
+        latitude:
+          type: number
+        longitude:
+          type: number
+        waterBodyType:
+          type: string
+        region:
+          type: string
+          description: State/region description
+        topSpecies:
+          type: array
+          items:
+            type: string
+          description: Most common fish species at this location
+        conditions:
+          $ref: "#/components/schemas/FishingConditions"
