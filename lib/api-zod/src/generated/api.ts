@@ -153,6 +153,13 @@ export const SearchLocationResponse = zod.object({
   "waterBodyType": zod.string(),
   "region": zod.string().describe('State\/region description'),
   "topSpecies": zod.array(zod.string()).optional().describe('Most common fish species at this location'),
+  "baitRecommendations": zod.array(zod.object({
+  "species": zod.string(),
+  "liveBaits": zod.array(zod.string()).describe('Best live baits for this species at this location'),
+  "artificials": zod.array(zod.string()).describe('Best artificial lures \/ soft plastics'),
+  "bestTime": zod.string().describe('Best time of day or tidal phase to target this species'),
+  "tip": zod.string().describe('One short pro tip for catching this species here')
+})).optional().describe('Live bait and lure guide per species'),
   "conditions": zod.object({
   "windSpeed": zod.number(),
   "windDirection": zod.string(),

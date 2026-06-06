@@ -5,6 +5,7 @@
  * Hyper-Local Fishing Companion API
  * OpenAPI spec version: 0.1.0
  */
+import type { BaitRecommendation } from './baitRecommendation';
 import type { FishingConditions } from './fishingConditions';
 
 export interface LocationSearchResult {
@@ -17,5 +18,7 @@ export interface LocationSearchResult {
   region: string;
   /** Most common fish species at this location */
   topSpecies?: string[];
+  /** Live bait and lure guide per species */
+  baitRecommendations?: BaitRecommendation[];
   conditions: FishingConditions;
 }

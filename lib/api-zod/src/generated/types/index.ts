@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './baitRecommendation';
 export * from './castAngleInput';
 export * from './castAngleResult';
 export * from './catchEntry';

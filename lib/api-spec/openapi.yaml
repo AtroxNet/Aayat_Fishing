@@ -642,6 +642,29 @@ components:
           type: string
           description: Name of any body of water or fishing location (e.g. "Galveston Beach", "Lake Tahoe", "Mississippi River New Orleans")
 
+    BaitRecommendation:
+      type: object
+      required: [species, liveBaits, artificials, bestTime, tip]
+      properties:
+        species:
+          type: string
+        liveBaits:
+          type: array
+          items:
+            type: string
+          description: Best live baits for this species at this location
+        artificials:
+          type: array
+          items:
+            type: string
+          description: Best artificial lures / soft plastics
+        bestTime:
+          type: string
+          description: Best time of day or tidal phase to target this species
+        tip:
+          type: string
+          description: One short pro tip for catching this species here
+
     LocationSearchResult:
       type: object
       required: [resolvedName, latitude, longitude, waterBodyType, region, conditions]
@@ -663,5 +686,10 @@ components:
           items:
             type: string
           description: Most common fish species at this location
+        baitRecommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/BaitRecommendation"
+          description: Live bait and lure guide per species
         conditions:
           $ref: "#/components/schemas/FishingConditions"

@@ -277,6 +277,18 @@ export interface LocationSearchInput {
   locationName: string;
 }
 
+export interface BaitRecommendation {
+  species: string;
+  /** Best live baits for this species at this location */
+  liveBaits: string[];
+  /** Best artificial lures / soft plastics */
+  artificials: string[];
+  /** Best time of day or tidal phase to target this species */
+  bestTime: string;
+  /** One short pro tip for catching this species here */
+  tip: string;
+}
+
 export interface LocationSearchResult {
   /** Full resolved place name */
   resolvedName: string;
@@ -287,6 +299,8 @@ export interface LocationSearchResult {
   region: string;
   /** Most common fish species at this location */
   topSpecies?: string[];
+  /** Live bait and lure guide per species */
+  baitRecommendations?: BaitRecommendation[];
   conditions: FishingConditions;
 }
 

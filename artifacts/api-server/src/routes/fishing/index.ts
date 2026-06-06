@@ -341,7 +341,7 @@ router.post("/search-location", async (req, res) => {
 
   const { locationName } = parsed.data;
 
-  const prompt = `You are a fishing guide and marine geographer. The angler wants conditions for: "${locationName}"
+  const prompt = `You are a fishing guide and marine geographer. The angler wants conditions and bait advice for: "${locationName}"
 
 Respond ONLY with valid JSON — no markdown, no explanation:
 {
@@ -351,6 +351,22 @@ Respond ONLY with valid JSON — no markdown, no explanation:
   "waterBodyType": "pier",
   "region": "Texas Gulf Coast",
   "topSpecies": ["Red Drum", "Speckled Trout", "Spanish Mackerel", "Flounder", "Sheepshead"],
+  "baitRecommendations": [
+    {
+      "species": "Red Drum",
+      "liveBaits": ["Live mullet", "Live shrimp", "Blue crab halves", "Menhaden"],
+      "artificials": ["Gold spoon (1/2 oz)", "DOA Shrimp (glow)", "Z-Man ShrimpZ (new penny)", "Redfish Magic spinner"],
+      "bestTime": "Early morning on incoming tide, or 1 hour before/after high tide",
+      "tip": "Pin a live shrimp under a popping cork over grass flats at first light — redfish can't resist the commotion."
+    },
+    {
+      "species": "Speckled Trout",
+      "liveBaits": ["Live shrimp (hooked through the horn)", "Live croaker", "Finger mullet"],
+      "artificials": ["Mirrolure Lil John (bone/chartreuse)", "Bass Assassin (opening night)", "Rapala X-Rap (glass ghost)"],
+      "bestTime": "Dawn and dusk; slack tide periods near structure",
+      "tip": "Work a Mirrolure with a twitch-pause-twitch retrieve along the weed edge — trout ambush prey at the grass line."
+    }
+  ],
   "conditions": {
     "windSpeed": 12,
     "windDirection": "SSE",
@@ -379,10 +395,15 @@ Rules:
 - Use real geographic coordinates for the location
 - Conditions should be realistic for June 6, 2026 at this location's climate
 - topSpecies should be the 4-6 most commonly caught fish at this specific location
+- baitRecommendations must have one entry for EACH species in topSpecies (same count, same order)
+- liveBaits: 3-5 specific live/natural baits that work best at this exact location and season (include rigging style when relevant, e.g. "Live shrimp under a popping cork")
+- artificials: 3-4 specific lure names with color/size details that work here
+- bestTime: specific tidal phase, time of day, or condition trigger
+- tip: one sentence of actionable local knowledge an angler can use immediately
 - activityForecast must be specific and useful to an angler (mention tidal phase, species activity, best techniques)
 - overallRating is 1-10 fishing quality
 - tideChart must have 6-8 points covering the full day
-- If the location is a freshwater body (lake, pond, river), set waveHeight and salinity to null and tidalPhase to "N/A - Freshwater"`;
+- If the location is a freshwater body (lake, pond, river), set waveHeight and salinity to null and tidalPhase to "N/A - Freshwater"; for freshwater liveBaits use nightcrawlers, minnows, crayfish, etc.`;
 
   try {
     const result = await callAI([{ role: "user", content: prompt }]);
