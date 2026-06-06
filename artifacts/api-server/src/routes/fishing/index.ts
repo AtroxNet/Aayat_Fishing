@@ -356,7 +356,7 @@ Respond ONLY with valid JSON — no markdown, no explanation. Use this exact str
   "longitude": -95.369,
   "waterBodyType": "lake",
   "region": "Greater Houston, TX — Gulf Coast Prairie",
-  "topSpecies": ["Largemouth Bass", "Channel Catfish", "Blue Catfish", "Bluegill", "Crappie"],
+  "topSpecies": ["Largemouth Bass", "Channel Catfish", "Blue Catfish", "Flathead Catfish", "White Crappie", "Black Crappie", "Bluegill", "Redear Sunfish", "Longear Sunfish", "Green Sunfish", "Carp", "Buffalo Fish", "Gar"],
   "waterProfile": {
     "estimatedDepthFt": { "shallow": 2, "deep": 14, "avg": 7 },
     "estimatedAcres": 12,
@@ -455,9 +455,10 @@ CRITICAL RULES:
 - insiderNotes: include HOA/access considerations, pressure level, size expectations for the species, any local quirks
 - For locations you cannot precisely identify by name (small private ponds, community lakes): set latitude/longitude to the approximate centroid of the city/neighborhood mentioned, note it is estimated in resolvedName, and produce a fully detailed profile based on regional knowledge
 - All information must be useful and actionable — never say "unknown" or "data unavailable"
-- baitRecommendations: one entry per species in topSpecies, in the same order
+- topSpecies: list EVERY species an angler realistically might catch at this location — not just the most popular. Include all of: primary targets (bass, catfish, trout, redfish, etc.), panfish and sunfish species (bluegill, redear, crappie, perch, etc.), incidental catches (gar, carp, buffalo, drum, etc.), and any region-specific species. For freshwater TX lakes include all sunfish varieties. For saltwater include drum, flounder, sheepshead, sand trout, croaker, etc. Aim for 8-15 species total — never truncate the list.
+- baitRecommendations: one entry for EVERY species in topSpecies, in the same order — no species should be missing
 - liveBaits: 3-5 specific options with rigging detail
-- artificials: 3-5 specific named lures with color and size
+- artificials: 3-5 specific named lures with color and size (for species with no artificials like carp or buffalo, use "N/A — target with natural bait only")
 - overallRating: 1-10 fishing quality for TODAY (June 6, 2026)
 - activityForecast: specific, useful, mentions which species are active and why`;
 
