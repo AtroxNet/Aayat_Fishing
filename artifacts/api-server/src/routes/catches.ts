@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
 import { catchesTable } from "@workspace/db";
-import { desc, sql } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { CreateCatchBody } from "@workspace/api-zod";
 
 const router = Router();
@@ -77,6 +77,31 @@ router.get("/catches/stats", async (req, res) => {
   } catch (err) {
     req.log.error({ err }, "Failed to get catch stats");
     res.status(500).json({ error: "Failed to get stats" });
+  }
+});
+
+router.delete("/catches/clear", async (req, res) => {
+  try {
+    await db.delete(catchesTable);
+    res.status(204).send();
+  } catch (err) {
+    req.log.error({ err }, "Failed to clear catches");
+    res.status(500).json({ error: "Failed to clear catches" });
+  }
+});
+
+router.delete("/catches/:id", async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  if (isNaN(id)) {
+    res.status(400).json({ error: "Invalid id" });
+    return;
+  }
+  try {
+    await db.delete(catchesTable).where(eq(catchesTable.id, id));
+    res.status(204).send();
+  } catch (err) {
+    req.log.error({ err }, "Failed to delete catch");
+    res.status(500).json({ error: "Failed to delete catch" });
   }
 });
 

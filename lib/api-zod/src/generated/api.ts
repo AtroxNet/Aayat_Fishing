@@ -296,6 +296,14 @@ export const CreateCatchBody = zod.object({
 
 
 /**
+ * @summary Delete a single catch entry
+ */
+export const DeleteCatchParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
  * @summary Get aggregated catch statistics
  */
 export const GetCatchStatsResponse = zod.object({

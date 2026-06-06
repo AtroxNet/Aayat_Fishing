@@ -244,6 +244,30 @@ paths:
               schema:
                 $ref: "#/components/schemas/CatchEntry"
 
+  /catches/{id}:
+    delete:
+      operationId: deleteCatch
+      tags: [catches]
+      summary: Delete a single catch entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /catches/clear:
+    delete:
+      operationId: clearAllCatches
+      tags: [catches]
+      summary: Delete all catch entries (reset the log)
+      responses:
+        "204":
+          description: All catches cleared
+
   /catches/stats:
     get:
       operationId: getCatchStats

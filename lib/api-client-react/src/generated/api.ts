@@ -998,6 +998,146 @@ export const useCreateCatch = <TError = ErrorType<unknown>,
       return useMutation(getCreateCatchMutationOptions(options));
     }
 
+export const getDeleteCatchUrl = (id: number,) => {
+
+
+
+
+  return `/api/catches/${id}`
+}
+
+/**
+ * @summary Delete a single catch entry
+ */
+export const deleteCatch = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteCatchUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteCatchMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCatch>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteCatch>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteCatch'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteCatch>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteCatch(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteCatchMutationResult = NonNullable<Awaited<ReturnType<typeof deleteCatch>>>
+
+    export type DeleteCatchMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a single catch entry
+ */
+export const useDeleteCatch = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCatch>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteCatch>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteCatchMutationOptions(options));
+    }
+
+export const getClearAllCatchesUrl = () => {
+
+
+
+
+  return `/api/catches/clear`
+}
+
+/**
+ * @summary Delete all catch entries (reset the log)
+ */
+export const clearAllCatches = async ( options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getClearAllCatchesUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getClearAllCatchesMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clearAllCatches>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof clearAllCatches>>, TError,void, TContext> => {
+
+const mutationKey = ['clearAllCatches'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof clearAllCatches>>, void> = () => {
+
+
+          return  clearAllCatches(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ClearAllCatchesMutationResult = NonNullable<Awaited<ReturnType<typeof clearAllCatches>>>
+
+    export type ClearAllCatchesMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete all catch entries (reset the log)
+ */
+export const useClearAllCatches = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clearAllCatches>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof clearAllCatches>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getClearAllCatchesMutationOptions(options));
+    }
+
 export const getGetCatchStatsUrl = () => {
 
 
