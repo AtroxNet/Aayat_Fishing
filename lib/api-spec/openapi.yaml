@@ -3,13 +3,20 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Hyper-Local Fishing Companion API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: fishing
+    description: Fishing AI analysis endpoints
+  - name: spots
+    description: Fishing spot management
+  - name: catches
+    description: Catch log management
+
 paths:
   /healthz:
     get:
@@ -24,6 +31,213 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /fishing/analyze-fish:
+    post:
+      operationId: analyzeFish
+      tags: [fishing]
+      summary: Identify fish from photo and estimate size/weight
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FishImageInput"
+      responses:
+        "200":
+          description: Fish analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FishAnalysis"
+
+  /fishing/analyze-rod:
+    post:
+      operationId: analyzeRod
+      tags: [fishing]
+      summary: Scan fishing rod photo to get specs and rig recommendations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RodImageInput"
+      responses:
+        "200":
+          description: Rod analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RodAnalysis"
+
+  /fishing/rig-recommendations:
+    post:
+      operationId: getRigRecommendations
+      tags: [fishing]
+      summary: Get rig and bait recommendations based on conditions and target species
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RigRequestInput"
+      responses:
+        "200":
+          description: Rig recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RigRecommendations"
+
+  /fishing/cast-angle:
+    post:
+      operationId: getCastAngle
+      tags: [fishing]
+      summary: Calculate optimal cast angle based on rod weight and sinker
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CastAngleInput"
+      responses:
+        "200":
+          description: Cast angle recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CastAngleResult"
+
+  /fishing/water-depth:
+    post:
+      operationId: analyzeWaterDepth
+      tags: [fishing]
+      summary: Analyze water body image for depth and fish location predictions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WaterImageInput"
+      responses:
+        "200":
+          description: Water depth and fish location analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaterAnalysis"
+
+  /fishing/conditions:
+    post:
+      operationId: getConditions
+      tags: [fishing]
+      summary: Get live fishing conditions for a location
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConditionsInput"
+      responses:
+        "200":
+          description: Live fishing conditions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FishingConditions"
+
+  /spots:
+    get:
+      operationId: listSpots
+      tags: [spots]
+      summary: List saved fishing spots
+      responses:
+        "200":
+          description: List of fishing spots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FishingSpot"
+    post:
+      operationId: createSpot
+      tags: [spots]
+      summary: Save a new fishing spot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FishingSpotInput"
+      responses:
+        "201":
+          description: Created spot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FishingSpot"
+
+  /spots/{id}:
+    delete:
+      operationId: deleteSpot
+      tags: [spots]
+      summary: Delete a fishing spot
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /catches:
+    get:
+      operationId: listCatches
+      tags: [catches]
+      summary: List catch log entries
+      responses:
+        "200":
+          description: List of catches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CatchEntry"
+    post:
+      operationId: createCatch
+      tags: [catches]
+      summary: Log a new catch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CatchEntryInput"
+      responses:
+        "201":
+          description: Created catch entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatchEntry"
+
+  /catches/stats:
+    get:
+      operationId: getCatchStats
+      tags: [catches]
+      summary: Get aggregated catch statistics
+      responses:
+        "200":
+          description: Catch statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatchStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +248,369 @@ components:
       required:
         - status
 
+    FishImageInput:
+      type: object
+      required: [imageBase64]
+      properties:
+        imageBase64:
+          type: string
+          description: Base64 encoded fish image
+        referenceObjectCm:
+          type: ["number", "null"]
+          description: Size of known reference object in cm (optional, for scale)
+
+    FishAnalysis:
+      type: object
+      required: [species, confidence, lengthEstimateCm, weightEstimateKg, catchingTips, description]
+      properties:
+        species:
+          type: string
+        commonName:
+          type: string
+        confidence:
+          type: number
+          description: 0-1 confidence score
+        lengthEstimateCm:
+          type: number
+        weightEstimateKg:
+          type: number
+        description:
+          type: string
+        catchingTips:
+          type: array
+          items:
+            type: string
+        bestRigs:
+          type: array
+          items:
+            type: string
+        bestBaits:
+          type: array
+          items:
+            type: string
+        regulations:
+          type: string
+
+    RodImageInput:
+      type: object
+      required: [imageBase64, targetSpecies]
+      properties:
+        imageBase64:
+          type: string
+        targetSpecies:
+          type: string
+
+    RodAnalysis:
+      type: object
+      required: [rodType, powerRating, actionRating, recommendedLineWeight, recommendedLureWeight, rigRecommendation, castingTips]
+      properties:
+        rodType:
+          type: string
+        powerRating:
+          type: string
+        actionRating:
+          type: string
+        recommendedLineWeight:
+          type: string
+        recommendedLureWeight:
+          type: string
+        rigRecommendation:
+          type: string
+        sinkerWeight:
+          type: string
+        castingTips:
+          type: array
+          items:
+            type: string
+
+    RigRequestInput:
+      type: object
+      required: [targetSpecies, waterType, conditions]
+      properties:
+        targetSpecies:
+          type: string
+        waterType:
+          type: string
+          enum: [pier, surf, bank, jetty, pond, lake, river, ocean]
+        conditions:
+          $ref: "#/components/schemas/WaterConditionInput"
+
+    WaterConditionInput:
+      type: object
+      properties:
+        waterClarity:
+          type: string
+          enum: [clear, murky, stained]
+        waveHeight:
+          type: string
+          enum: [calm, moderate, rough]
+        windSpeed:
+          type: ["number", "null"]
+        windDirection:
+          type: ["string", "null"]
+        waterTempF:
+          type: ["number", "null"]
+        tidalPhase:
+          type: ["string", "null"]
+        barometricPressure:
+          type: ["number", "null"]
+
+    RigRecommendations:
+      type: object
+      required: [primaryRig, alternativeRigs, baitRecommendations, reasoning]
+      properties:
+        primaryRig:
+          $ref: "#/components/schemas/RigDetail"
+        alternativeRigs:
+          type: array
+          items:
+            $ref: "#/components/schemas/RigDetail"
+        baitRecommendations:
+          type: array
+          items:
+            type: string
+        reasoning:
+          type: string
+        hotTip:
+          type: ["string", "null"]
+
+    RigDetail:
+      type: object
+      required: [name, sinker, hook, leader, description]
+      properties:
+        name:
+          type: string
+        sinker:
+          type: string
+        hook:
+          type: string
+        leader:
+          type: string
+        description:
+          type: string
+
+    CastAngleInput:
+      type: object
+      required: [rodLengthFt, sinkerWeightOz, targetDistanceFt]
+      properties:
+        rodLengthFt:
+          type: number
+        sinkerWeightOz:
+          type: number
+        targetDistanceFt:
+          type: number
+        windSpeedMph:
+          type: ["number", "null"]
+        windDirection:
+          type: ["string", "null"]
+
+    CastAngleResult:
+      type: object
+      required: [optimalAngleDegrees, expectedDistanceFt, technique, tips]
+      properties:
+        optimalAngleDegrees:
+          type: number
+        expectedDistanceFt:
+          type: number
+        technique:
+          type: string
+        tips:
+          type: array
+          items:
+            type: string
+
+    WaterImageInput:
+      type: object
+      required: [imageBase64, waterBodyType, season]
+      properties:
+        imageBase64:
+          type: string
+        waterBodyType:
+          type: string
+          enum: [ocean, lake, pond, river, bay, estuary]
+        season:
+          type: string
+          enum: [spring, summer, fall, winter]
+
+    WaterAnalysis:
+      type: object
+      required: [estimatedDepthProfile, fishZones, seasonalBehavior]
+      properties:
+        estimatedDepthProfile:
+          type: string
+        fishZones:
+          type: array
+          items:
+            $ref: "#/components/schemas/FishZone"
+        seasonalBehavior:
+          type: string
+        structureNotes:
+          type: string
+        bestTimeToFish:
+          type: string
+
+    FishZone:
+      type: object
+      required: [zone, depthFt, species, activity]
+      properties:
+        zone:
+          type: string
+        depthFt:
+          type: string
+        species:
+          type: array
+          items:
+            type: string
+        activity:
+          type: string
+
+    ConditionsInput:
+      type: object
+      required: [latitude, longitude, waterBodyType]
+      properties:
+        latitude:
+          type: number
+        longitude:
+          type: number
+        waterBodyType:
+          type: string
+
+    FishingConditions:
+      type: object
+      required: [windSpeed, windDirection, barometricPressure, waterTemp, tidalPhase, overallRating, activityForecast]
+      properties:
+        windSpeed:
+          type: number
+        windDirection:
+          type: string
+        barometricPressure:
+          type: number
+        waterTemp:
+          type: ["number", "null"]
+        tidalPhase:
+          type: string
+        waveHeight:
+          type: ["number", "null"]
+        salinity:
+          type: ["number", "null"]
+        waterClarity:
+          type: string
+        overallRating:
+          type: number
+          description: 1-10 fishing rating
+        activityForecast:
+          type: string
+        tideChart:
+          type: array
+          items:
+            $ref: "#/components/schemas/TidePoint"
+
+    TidePoint:
+      type: object
+      required: [time, heightFt, type]
+      properties:
+        time:
+          type: string
+        heightFt:
+          type: number
+        type:
+          type: string
+
+    FishingSpot:
+      type: object
+      required: [id, name, waterBodyType, latitude, longitude, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        waterBodyType:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    FishingSpotInput:
+      type: object
+      required: [name, waterBodyType, latitude, longitude]
+      properties:
+        name:
+          type: string
+        waterBodyType:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        notes:
+          type: ["string", "null"]
+
+    CatchEntry:
+      type: object
+      required: [id, species, weightKg, lengthCm, waterBodyType, caughtAt]
+      properties:
+        id:
+          type: integer
+        species:
+          type: string
+        weightKg:
+          type: number
+        lengthCm:
+          type: number
+        waterBodyType:
+          type: string
+        rigUsed:
+          type: ["string", "null"]
+        baitUsed:
+          type: ["string", "null"]
+        imageBase64:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        caughtAt:
+          type: string
+
+    CatchEntryInput:
+      type: object
+      required: [species, weightKg, lengthCm, waterBodyType]
+      properties:
+        species:
+          type: string
+        weightKg:
+          type: number
+        lengthCm:
+          type: number
+        waterBodyType:
+          type: string
+        rigUsed:
+          type: ["string", "null"]
+        baitUsed:
+          type: ["string", "null"]
+        imageBase64:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    CatchStats:
+      type: object
+      required: [totalCatches, topSpecies, heaviestCatch, avgWeightKg, catchesByWaterType]
+      properties:
+        totalCatches:
+          type: integer
+        topSpecies:
+          type: array
+          items:
+            type: string
+        heaviestCatch:
+          type: ["number", "null"]
+        avgWeightKg:
+          type: number
+        catchesByWaterType:
+          type: object
+          additionalProperties:
+            type: integer
