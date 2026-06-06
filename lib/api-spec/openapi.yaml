@@ -751,10 +751,13 @@ components:
 
     BaitRecommendation:
       type: object
-      required: [species, liveBaits, artificials, bestTime, tip]
+      required: [species, liveBaits, artificials, topPick, bestTime, tip]
       properties:
         species:
           type: string
+        topPick:
+          type: string
+          description: The single most effective bait or lure given all current conditions (must exactly match one item from liveBaits or artificials)
         liveBaits:
           type: array
           items:

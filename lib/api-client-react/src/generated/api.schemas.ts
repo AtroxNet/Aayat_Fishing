@@ -297,6 +297,8 @@ export interface LocationSearchInput {
 
 export interface BaitRecommendation {
   species: string;
+  /** The single most effective bait or lure given all current conditions (must exactly match one item from liveBaits or artificials) */
+  topPick: string;
   /** Best live baits for this species at this location */
   liveBaits: string[];
   /** Best artificial lures / soft plastics */
